@@ -14,6 +14,9 @@ public class RedFollower : MonoBehaviour
         agent=GetComponent<NavMeshAgent>();
         anim=GetComponentInChildren<Animator>();
     }
+    void Start(){
+        if(!agent.isOnNavMesh){agent.enabled=false;agent.enabled=true;}
+    }
     void Update(){
         if(!player || !agent.isOnNavMesh) return;
         Vector3 target=player.position-Vector3.up;
@@ -34,4 +37,3 @@ public class RedFollower : MonoBehaviour
             transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(delta),360*Time.deltaTime);
     }
 }
-
