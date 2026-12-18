@@ -25,6 +25,7 @@ public class MazeFinish : MonoBehaviour {
         if(!Won || leaving)return;
         leaving=true;
         Time.timeScale=1f;
+        MazeMenu.restarting=true;
         var scene=gameObject.scene;
 #if UNITY_EDITOR
         UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(scene.path,new LoadSceneParameters(LoadSceneMode.Single));
@@ -43,6 +44,8 @@ public class MazeFinish : MonoBehaviour {
 #endif
     }
     void OnGUI(){
+        if(MazeMenu.Open)return;
+        if(ChairEvening.Seated && !Won)return;
         float scale=Mathf.Min(Screen.width/960f,Screen.height/540f);
         if(scale<=0)return;
         GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
@@ -65,3 +68,5 @@ public class MazeFinish : MonoBehaviour {
         if(GUI.Button(new Rect(x+10,y+10,200,58),"Выход",button))ExitGame();
     }
 }
+
+
