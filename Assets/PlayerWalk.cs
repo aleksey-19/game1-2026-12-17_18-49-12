@@ -15,6 +15,7 @@ public class PlayerWalk : MonoBehaviour
         float z = (k.wKey.isPressed || k.upArrowKey.isPressed ? 1 : 0)
                 - (k.sKey.isPressed || k.downArrowKey.isPressed ? 1 : 0);
         var velocity = Vector3.ClampMagnitude(new Vector3(x,0,z),1) * 4;
+        velocity = Quaternion.Euler(0,Camera.main.transform.eulerAngles.y,0) * velocity;
         velocity.y = body.linearVelocity.y;
         body.linearVelocity = velocity;
         if (body.position.y < -6) {
@@ -23,3 +24,4 @@ public class PlayerWalk : MonoBehaviour
         }
     }
 }
+

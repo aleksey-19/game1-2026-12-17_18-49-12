@@ -18,7 +18,7 @@ public class RedFollower : MonoBehaviour
         if(!player || !agent.isOnNavMesh) return;
         Vector3 target=player.position-Vector3.up;
         Vector3 delta=target-transform.position;
-        if(!Following && delta.sqrMagnitude<=activationDistance*activationDistance)
+        if(!Following && delta.sqrMagnitude<=activationDistance*activationDistance && !Physics.Linecast(transform.position+Vector3.up,player.position,1<<6,QueryTriggerInteraction.Ignore))
             Following=true;
         if(Following && Time.time>=nextUpdate){
             nextUpdate=Time.time+.1f;
@@ -34,3 +34,4 @@ public class RedFollower : MonoBehaviour
             transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(delta),360*Time.deltaTime);
     }
 }
+

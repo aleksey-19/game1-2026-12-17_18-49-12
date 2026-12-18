@@ -8,7 +8,7 @@ public static class SetupGamePhysics
     static void Setup()
     {
         var scene = SceneManager.GetActiveScene();
-        if (scene.path != "Assets/game.unity" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode || GameObject.Find("TimeZone")) return;
+        if (scene.path != "Assets/game.unity" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode || GameObject.Find("Finish") || GameObject.Find("TimeZone")) return;
         var p = GameObject.Find("Player");
         var rb = p.AddComponent<Rigidbody>();
         rb.useGravity = true;
@@ -38,3 +38,4 @@ public static class SetupGamePhysics
         if(EditorSceneManager.SaveScene(scene)) Debug.Log("Game1 physics saved");
     }
 }
+
